@@ -34,3 +34,21 @@ El desarrollo se ha dividido en tres fases principales que puedes consultar en e
 * **Lenguajes:** HTML5, CSS3, JavaScript (Vanilla).
 * **Streaming:** [dash.js](https://github.com/Dash-Industry-Forum/dash.js) y [hls.js](https://github.com/video-dev/hls.js/).
 * **Gráficos:** SVG interactivo para el mapa de navegación.
+
+---
+
+## 🏛️ Información Académica
+* **Universidad:** Universitat de les Illes Balears (UIB)
+* **Grado:** Ingeniería Informática
+* **Asignatura:** Gestió i Distribució de la Informació Empresarial (GDIE)
+* **Curso Académico:** 2025-2026
+
+---
+
+## 👥 Autores
+El desarrollo de este proyecto ha sido realizado por:
+
+* **Pere A. Prats**
+* **Blanca Atienzar**
+
+---
