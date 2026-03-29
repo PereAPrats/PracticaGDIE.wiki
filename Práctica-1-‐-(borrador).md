@@ -33,9 +33,32 @@ El proyecto se divide en modulos con responsabilidades claras:
 	- Actualizacion de nombre de sala, descripcion y mapa SVG.
 	- Lanzamiento de quiz contextual y resolucion de respuestas.
 
-## 4. Funcionalidades implementadas
+## 4. Estructura del Proyecto
+```text
+root/
+│
+├── public/                 # Contenido estático del cliente
+│   ├── index.html          # Lanzador y selección de práctica
+│   ├── html/
+│   │   └── practica1.html  # Interfaz del reproductor interactivo
+│   ├── js/                 # Lógica modularizada
+│   │   ├── player.js       # Core: Estados y KPIs de sesión (QoE)
+│   │   ├── mse.js          # Engine: Media Source Extensions (DASH/HLS)
+│   │   └── semantic.js     # Engine: Metadatos VTT y Quiz interactivo
+│   ├── css/
+│   │   └── styles.css      # Estilos de UI, Overlays y responsive
+│   ├── media/              # Vídeo (MP4/fMP4) y archivos VTT
+│   └── assets/             # Recursos gráficos (mapas, iconos)
+│
+├── server.js               # Servidor Express (API de Telemetría y QoS)
+├── EVIDENCIAS_PRUEBAS.md   # Registro detallado de incidencias y tests
+├── package.json            # Dependencias y scripts
+└── README.md               # Documentación principal
+```
 
-### 4.1 Reproduccion y UI
+## 5. Funcionalidades implementadas
+
+### 5.1 Reproduccion y UI
 - Reproduccion MP4 directa.
 - Cambio de calidad segun las opciones disponibles en el selector del player.
 - Cambio de motor a HLS y DASH.
@@ -43,24 +66,27 @@ El proyecto se divide en modulos con responsabilidades claras:
 - Capitulado dinamico y selector de idioma de metadatos.
 - Controles personalizados y soporte fullscreen con auto-hide UI.
 
-### 4.2 Capa semantica
+### 5.2 Capa semantica
 - Metadata VTT parseada manualmente.
 - Actualizacion de contenido contextual en tiempo real.
 - Resaltado de habitaciones en SVG segun la escena activa.
 - Quiz interactivo con acciones repeat, goto y continue.
 
-## 5. Analitica y observabilidad
+## 6. Analitica y observabilidad
 
-### 5.1 Telemetria cliente (QoE)
-Eventos instrumentados principales:
-- session_start
-- startup_time
-- play / pause / playing
-- seeking / seeked
-- rebuffering / stalled
-- quality_change
-- mse_updateend / buffered_ranges / mse_error
-- ended / abandon / session_summary
+### 6.1 Instrumentación y Telemetría
+El proyecto implementa un sistema de monitoreo en dos niveles para cumplir con los requisitos de "reproductor operable":
+
+##### Cliente (QoE): 
+Se emiten eventos con el tag [QOE] a la consola y al servidor, incluyendo:
+- startup_time: Tiempo hasta el inicio de reproducción.
+- buffered_ranges: Estado continuo del buffer.
+- session_summary: Resumen al finalizar o abandonar la sesión.
+
+##### Servidor (QoS)
+El servidor (server.js) expone endpoints para recolectar estas métricas:
+- POST /api/telemetry: Recibe eventos en tiempo real.
+- GET /api/metrics: Estadísticas agregadas de rendimiento.
 
 KPIs iniciales:
 - Startup time (ms)
@@ -70,24 +96,21 @@ KPIs iniciales:
 Trazabilidad:
 - session_id unico por sesion.
 
-## 6. Plan de pruebas (resumen)
-- CP-01 Arranque: validar startup_time y primer play.
-- CP-02 Seek: validar eventos seeking/seeked y recuperacion.
-- CP-03 DASH: validar cambio de motor y eventos updateend/buffered.
-- CP-04 HLS: validar cambio de motor y eventos updateend/buffered.
-- CP-05 Rebuffer: forzar salto a zona no bufferizada y comprobar recuperacion.
+## 6. Plan de pruebas
+- CP-01	Telemetría de arranque y startup_time	
+- CP-02	Tracking de buffering secuencial	
+- CP-04	Motores DASH/HLS (MSE)	
+- CP-06	Gestión de errores y trazas	
+- CP-08	Cambio de idioma y errores inducidos (404)	
 - CP-06 Error: validar trazas de error de reproduccion y de motor en consola.
 - CP-07 Abandono: cerrar sesion antes de finalizar y validar eventos abandon/session_summary.
 
 ## 7. Uso de IA en la practica
-El uso de IA en esta practica ha sido de apoyo puntual y no ha sustituido el trabajo tecnico principal del equipo.
-
-- Video base: se partio de un tour por una casa publicado en YouTube, y el equipo realizo el recorte en trozos para adaptarlo a la practica.
-- Extraccion y organizacion del contenido del video: Gemini analizo el video ya recortado para extraer informacion y ayudar a estructurar narrativa y materiales.
-- Audio en castellano: la mejor opcion encontrada para evitar voz robotica fue NotebookLM en formato conversacion tipo podcast. Se le paso la tematica y el ajuste de tiempos se realizo manualmente por el equipo.
-- Preguntas del quiz: se generaron con Gemini a partir del tema, el audio y anotaciones propias del equipo.
-- Codigo: se utilizo apoyo de Notebook y GPT como asistencia durante el desarrollo.
-- Subtitulos VTT: se obtuvieron con una herramienta web que, a partir del audio, genera el archivo en formato VTT.
+Siguiendo las pautas del enunciado, se ha empleado IA en modo asistente:
+- Contenido: Gemini para extraer información del vídeo y estructurar el quiz.
+- Audio: NotebookLM para generar el audio tipo podcast en castellano.
+- Subtítulos: Herramientas ASR para la generación inicial de archivos VTT.
+- Código: Apoyo en la depuración de la lógica.
 
 En conclusion, la IA se utilizo para acelerar tareas de apoyo (contenido, audio, preguntas y subtitulado), mientras que la integracion tecnica, la validacion y los ajustes finales se realizaron manualmente.
 
