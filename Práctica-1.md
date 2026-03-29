@@ -1,4 +1,4 @@
-# Practica 1 - Reproductor Multimedia Interactivo y Operable (GDIE)
+# Practica 1 - Reproductor Multimedia Interactivo y Operable
 
 ## 1. Resumen
 Este proyecto implementa un reproductor web personalizado con soporte para reproduccion progresiva (MP4) y streaming adaptativo (DASH/HLS), junto con una capa semantica basada en metadata VTT.
