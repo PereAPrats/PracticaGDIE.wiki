@@ -4,6 +4,8 @@ Este repositorio contiene el desarrollo técnico de una experiencia interactiva 
 
 El proyecto combina técnicas de reproducción de vídeo avanzadas, sincronización de metadatos y elementos gráficos interactivos para sumergir al usuario en un recorrido narrativo a través de una casa misteriosa.
 
+Para acceder a la web del proyecto, haz click en este [enlace](https://gdie2607.ltim.uib.es/).
+
 ---
 
 ## Objetivo del Proyecto
