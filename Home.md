@@ -50,7 +50,7 @@ El desarrollo se ha dividido en tres fases principales que puedes consultar en e
 ## Autores
 El desarrollo de este proyecto ha sido realizado por:
 
-* **Pere A. Prats**
+* **Pere Antoni Prats**
 * **Blanca Atienzar**
 
 ---
