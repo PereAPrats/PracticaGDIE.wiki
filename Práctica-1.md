@@ -51,7 +51,6 @@ root/
 │   └── assets/             # Recursos gráficos (mapas, iconos)
 │
 ├── server.js               # Servidor Express (API de Telemetría y QoS)
-├── EVIDENCIAS_PRUEBAS.md   # Registro detallado de incidencias y tests
 ├── package.json            # Dependencias y scripts
 └── README.md               # Documentación principal
 ```
@@ -106,8 +105,6 @@ Trazabilidad:
 - CP-07 Abandono: cerrar sesion antes de finalizar y validar eventos abandon/session_summary.
 
 ## 7. Evidencias de pruebas
-
-**📄 Documentación detallada**: Ver [EVIDENCIAS_PRUEBAS.md](../EVIDENCIAS_PRUEBAS.md) para análisis técnico completo, timestamps, stack traces y mecanismo de reproducción de errores.
 
 ### Configuración de evidencias
 Las evidencias se han capturado mediante:
