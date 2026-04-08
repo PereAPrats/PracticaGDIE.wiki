@@ -267,7 +267,57 @@ Para reproducir errores intencionales:
 - Servidor: Terminal con [QOS-SUMMARY] (activar con ENABLE_QOS_SUMMARY_LOGS=1)
 - API: GET /api/metrics para estadísticas agregadas
 
-## 9. Uso de IA en la practica
+## 9. Preparación de Media (Transcodificación y Empaquetado)
+
+Para soportar la reproducción adaptativa (ABR) y asegurar la interoperabilidad con los motores DASH y HLS, se ha procesado el material original (`VideoOriginal.webm`) mediante un flujo de trabajo optimizado en **FFmpeg**.
+
+### 9.1 Transcodificación Multicalidad y Alineación de GOP
+El requisito crítico para el streaming adaptativo es que los *keyframes* (puntos de acceso aleatorio) estén alineados exactamente en todas las variantes de calidad para evitar saltos o desincronización al cambiar de resolución.
+
+* **Generación de Perfiles**: Se han creado 4 calidades (**4k, 1080p, 720p y 360p**) usando el códec **H.264** (libx264) para máxima compatibilidad.
+* **Control de GOP (Group of Pictures)**: Se ha forzado un intervalo de fotogramas clave de 240 cuadros (`-g 240`). Dado que el contenido es de 60 fps, esto garantiza un punto de corte exacto cada **4 segundos**.
+* **Segmentación Constante**: Se ha desactivado la detección de cambio de escena (`-sc_threshold 0`) para evitar que el encoder inserte keyframes extra que desalineen los fragmentos entre distintas resoluciones.
+
+### 9.2 Empaquetado Adaptativo (Remuxing)
+Una vez generados los archivos base con el GOP alineado, se procedió a la segmentación sin recodificación (`-c copy`), lo que garantiza velocidad y preserva la fidelidad visual original.
+
+#### MPEG-DASH
+Se ha generado un manifiesto `.mpd` que agrupa el flujo de audio del vídeo original y las 4 pistas de vídeo.
+* **Nomenclatura**: Se ha configurado el patrón `chunk-X-YYYYY.m4s` donde **X** representa el ID de representación (0 para audio, 1-4 para vídeo) y **Y** el número secuencial del fragmento.
+* **Segmentación**: Duración fija de 4 segundos mediante el flag `-seg_duration 4`.
+
+#### HLS (Apple HTTP Live Streaming)
+Se han generado listas de reproducción `.m3u8` y segmentos de transporte `.ts` individuales.
+* **Nomenclatura**: Se sigue el patrón solicitado `video_XYYY.ts` (donde X es el índice de calidad/audio).
+* **Estructura**: Los segmentos se exportan como flujos estáticos, optimizando la entrega desde el servidor.
+
+### 9.3 Comandos Core Utilizados
+```bash
+# 1. Transcodificación base (Ejemplo 720p)
+ffmpeg -i VideoOriginal.webm -vf "scale=1280:720" -c:v libx264 -g 240 -sc_threshold 0 -y mp4/Video_720p.mp4
+
+# 2. Segmentación HLS (Bucle para mantener nomenclatura video_XYYY.ts)
+# X: 0=Audio, 1=4k, 2=1080p, 3=720p, 4=360p
+files=("$INPUT" "mp4/Video_4k.mp4" "mp4/Video_1080p.mp4" "mp4/Video_720p.mp4" "mp4/Video_360p.mp4")
+for i in "${!files[@]}"; do
+    MAP_STREAM=$([ $i -eq 0 ] && echo "0:a" || echo "0:v")
+    ffmpeg -i "${files[$i]}" -map $MAP_STREAM -c copy \
+        -f hls -hls_time 4 -hls_playlist_type static \
+        -hls_segment_filename "hls/video_${i}%03d.ts" "hls/playlist_$i.m3u8"
+done
+
+# 3. Segmentación DASH (Generación de manifiesto único y fragmentos m4s)
+ffmpeg -i "$INPUT" -i mp4/Video_4k.mp4 -i mp4/Video_1080p.mp4 \
+    -i mp4/Video_720p.mp4 -i mp4/Video_360p.mp4 \
+    -map 0:a -map 1:v -map 2:v -map 3:v -map 4:v -c copy \
+    -f dash -seg_duration 4 -use_template 1 -use_timeline 1 \
+    -init_seg_name 'init-$RepresentationID$.m4s' \
+    -media_seg_name 'chunk-$RepresentationID$-$Number%05d$.m4s' \
+    dash/manifest.mpd
+```
+
+
+## 10. Uso de IA en la practica
 Siguiendo las pautas del enunciado, se ha empleado IA en modo asistente:
 - Contenido: Gemini para extraer información del vídeo y estructurar el quiz.
 - Audio: NotebookLM para generar el audio tipo podcast en castellano.
