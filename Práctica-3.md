@@ -1,10 +1,4 @@
-#Práctica 3
-## Escape Room Virtual con Streaming Adaptativo y Comunicación Peer-to-Peer
-
-**Universidad:** Universitat de les Illes Balears (UIB)  
-**Asignatura:** Gestió i Distribució de la Informació Empresarial  
-**Curso:** 2025-2026  
-**Autores:** Pere A. Prats, Blanca Atienzar
+# Práctica 3 - Escape Room Virtual con Streaming Adaptativo y Comunicación Peer-to-Peer
 
 ---
 
