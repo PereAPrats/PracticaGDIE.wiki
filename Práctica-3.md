@@ -588,7 +588,56 @@ activeQuestionSession = {
 
 ## 10. Funcionalidades de IA Implementadas
 
-*(Por definir)*
+La funcionalidad de IA implementada en esta práctica es un sistema de **moderación automática de mensajes de chat** en tiempo real.
+
+### 10.1 Objetivo
+
+Evitar que mensajes tóxicos lleguen al chat compartido de la sala, manteniendo la experiencia colaborativa del escape room.
+
+### 10.2 Dónde está implementado
+
+- **Backend:** `server.js`
+- **Evento interceptado:** `send-chat-message`
+- **Proveedor IA:** Hugging Face Inference API
+- **Modelo por defecto:** `unitary/multilingual-toxic-xlm-roberta`
+
+### 10.3 Configuración por variables de entorno
+
+La moderación se configura con variables leídas desde `.env` (mediante `dotenv`):
+
+- `HUGGINGFACE_API_TOKEN`: token de autenticación
+- `HUGGINGFACE_MODEL`: modelo de clasificación
+- `HUGGINGFACE_API_BASE`: endpoint base de inferencia
+
+Esto permite cambiar token/modelo sin modificar código ni recompilar.
+
+### 10.4 Flujo de moderación
+
+1. El cliente envía un mensaje con `send-chat-message`.
+2. El servidor llama a `moderateMessage(text)` antes de emitirlo.
+3. `moderateMessage` delega en `moderateWithHuggingFace` si hay token configurado.
+4. Se hace una petición HTTP POST al endpoint del modelo con `inputs: text`.
+5. La respuesta se normaliza con `extractHFClassification(...)` para soportar distintos formatos de salida (`label/score`, `labels/scores`, etc.).
+6. Si la etiqueta es tóxica y supera el umbral (actualmente `score >= 0.55`), el mensaje se bloquea.
+7. Si se bloquea:
+   - al emisor se le envía `moderation-blocked`
+   - en el historial se guarda como `"[Mensaje ocultado por moderación]"`
+   - al resto de usuarios se les entrega el placeholder en lugar del texto original.
+
+### 10.5 Criterio de decisión
+
+- Etiquetas consideradas seguras directamente: `not_toxic`, `neutral`
+- Etiquetas consideradas potencialmente tóxicas: coincidencia con tokens como `toxic`, `insult`, `threat`, `abuse`, `offensive`, etc.
+- Umbral de bloqueo configurado: `0.55`
+
+Este enfoque reduce falsos positivos de frases neutras y mejora la detección de insultos cortos.
+
+### 10.6 Comportamiento ante fallos
+
+Para evitar caídas del chat por dependencias externas:
+
+- Si Hugging Face devuelve error o timeout, el servidor **no rompe el flujo** y permite pasar el mensaje (`hf-error`).
+- Si no hay token configurado, la moderación queda desactivada temporalmente (`no-hf-token`).
 
 ---
 
@@ -705,24 +754,26 @@ pm2 restart telemetria
 
 ---
 
-## 13. Conclusiones y Lecciones Aprendidas
+### 11.4 **PROBLEMA: Modelo de Moderación con Falsos Positivos/Negativos**
 
-### 13.1 Arquitectura Decidida
+#### Síntomas
 
-La combinación **WebSockets (Socket.IO) + WebRTC DataChannels** fue optima porque:
+- Frases neutras del juego (por ejemplo sobre pistas) podían marcarse incorrectamente.
+- Algunos insultos cortos no se detectaban con modelos iniciales.
 
-1. **Socket.IO:** Señalización confiable, broadcast fácil, fallback automático
-2. **WebRTC:** Escalabilidad P2P, baja latencia, directitud
-3. **Separación de responsabilidades:** Servidor = roting, peers = datos
+#### Root Cause
 
-### 13.2 Desafíos Principales
+No todos los modelos de clasificación tienen el mismo comportamiento en español y mensajes cortos. Además, la salida de Hugging Face puede variar en formato según modelo/proveedor.
 
-| Desafío               | Impacto    | Resolución                      |
-| --------------------- | ---------- | ------------------------------- |
-| Nginx proxy config    | 🔴 CRÍTICO | Descomenta bloque `/socket.io/` |
-| npm install en deploy | 🔴 CRÍTICO | Modificar post-receive hook     |
+#### Solución Aplicada
 
-## 14. Apéndices
+- Cambio a un modelo multilingüe más adecuado (`unitary/multilingual-toxic-xlm-roberta`).
+- Umbral de bloqueo ajustado (`score >= 0.55`).
+- Parser robusto (`extractHFClassification`) para soportar múltiples formatos de respuesta.
+
+---
+
+## 13. Apéndices
 
 ### A. Estructura de Ficheros
 
@@ -771,4 +822,3 @@ project/
 └── data/
     └── chat-history.json    # Persistencia chat (JSON)
 ```
-
