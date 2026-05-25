@@ -721,9 +721,6 @@ La combinación **WebSockets (Socket.IO) + WebRTC DataChannels** fue optima porq
 | --------------------- | ---------- | ------------------------------- |
 | Nginx proxy config    | 🔴 CRÍTICO | Descomenta bloque `/socket.io/` |
 | npm install en deploy | 🔴 CRÍTICO | Modificar post-receive hook     |
-| Token ICE timing      | 🟡 ALTO    | Implementa cola temporal        |
-| Socket cleanup        | 🟡 ALTO    | Listener en disconnect          |
-| Chat corruption       | 🟡 ALTO    | Try-catch + fallback            |
 
 ## 14. Apéndices
 
