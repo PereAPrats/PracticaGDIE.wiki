@@ -252,14 +252,14 @@ Cliente                           Servidor
    │                                │
    ├─ socket.emit('join-room') ───> │
    │                        socket.join(roomId)
-   │<─── 'users-in-room' ──────────┤
-   │<─── 'chat-history' ───────────┤
+   │<─── 'users-in-room' ────────── ┤
+   │<─── 'chat-history' ─────────── ┤
    │                                │
-   ├─ Recibe 'user-joined' <───────┤ (broadcast a sala)
+   ├─ Recibe 'user-joined' <─────── ┤ (broadcast a sala)
    │                                │
-   ├─ socket.emit('send-offer') ──>│
+   ├─ socket.emit('send-offer') ──> │
    │                        relay a peer
-   │<─── 'receive-offer' ──────────┤ (de peer vía servidor)
+   │<─── 'receive-offer' ────────── ┤ (de peer vía servidor)
 ```
 
 ### 5.4 Configuración Nginx
