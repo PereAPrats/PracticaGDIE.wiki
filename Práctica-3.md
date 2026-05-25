@@ -341,26 +341,26 @@ RTCDataChannel es el **transporte** que permite que la pregunta viaje desde PC a
 ```
 PC (practica3.html)                    Móvil (remote.html)
        │                                     │
-       │ user.askQuestion({                 │
-       │   quiz: "¿Código?",               │
-       │   options: [...]                   │
-       │ })                                 │
+       │ user.askQuestion({                  │
+       │   quiz: "¿Código?",                 │
+       │   options: [...]                    │
+       │ })                                  │
        │                                     │
-       ├──────── WebRTC DataChannel ───────>│
-       │  JSON: {type: "question-ask",     │
-       │         quiz: {...}}               │
+       ├──────── WebRTC DataChannel ───────> │
+       │  JSON: {type: "question-ask",       │
+       │         quiz: {...}}                │
        │                                     │
        │                                     │ Display popup
        │                                     │ User selects option
        │                                     │
-       │<──────── WebRTC DataChannel ───────┤
-       │  JSON: {type: "question-answer",  │
-       │         answer: "opción A"}        │
+       │<──────── WebRTC DataChannel ─────── ┤
+       │  JSON: {type: "question-answer",    │
+       │         answer: "opción A"}         │
        │                                     │
-       │ Valida respuesta                   │
-       │ Desbloquea siguiente segmento      │
+       │ Valida respuesta                    │
+       │ Desbloquea siguiente segmento       │
        │                                     │
-       └─ Socket.IO broadcast: ────────────>│
+       └─ Socket.IO broadcast: ────────────> │
           "✓ User B respondió"          Display in chat
 ```
 
