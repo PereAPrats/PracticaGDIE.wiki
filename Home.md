@@ -27,7 +27,7 @@ El desarrollo se ha dividido en tres fases principales que puedes consultar en e
 ### [Práctica 2: Blockchain]() 🔒
 * *Próximamente:* La fuente del video y los metadatos no es el servidor sino que es una blockchain.
 
-### [Práctica 3: Tiempo Real]() 🔒
+### [Práctica 3: Tiempo Real]()
 * *Próximamente:* Mediante la utilización de websokets, se implementará un modo multijugador con sistema de puntuación.
 
 ---
