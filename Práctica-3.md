@@ -23,29 +23,29 @@ La Práctica 3 **mantiene la base de reproducción de P1** pero añade capacidad
 
 ### Práctica 1 (Base - Reproducción)
 
-- ✅ **Media Source Extensions (MSE)** para streaming adaptativo (DASH/HLS)
-- ✅ Reproductor de vídeo personalizado con controles propios
-- ✅ Subtítulos en VTT (múltiples idiomas)
-- ✅ Capítulos y metadatos en VTT
-- ✅ Mapa de segmentos de vídeo
-- ✅ Telemetría QoE (quality of experience)
+- [X] **Media Source Extensions (MSE)** para streaming adaptativo (DASH/HLS)
+- [X] Reproductor de vídeo personalizado con controles propios
+- [X] Subtítulos en VTT (múltiples idiomas)
+- [X] Capítulos y metadatos en VTT
+- [X] Mapa de segmentos de vídeo
+- [X] Telemetría QoE (quality of experience)
 
 ### Práctica 3 (Extensión - Comunicación + Colaboración)
 
 **Sin cambios en reproducción, pero SE AÑADE:**
 
-- ➕ **WebSockets (Socket.IO)** para comunicación en tiempo real
-- ➕ **WebRTC peer-to-peer** para conexión directa entre navegadores
-- ➕ **RTCDataChannels** para control remoto desde dispositivos móviles
-- ➕ **Chat persistente** con historial almacenado en servidor (JSON)
-- ➕ **Sistema de preguntas interactivas** basado en eventos WebRTC/Socket.IO
-- ➕ **Arquitectura multiusuario** en salas concurrentes (rooms)
-- ➕ **Control remoto:** interfaz móvil (remote.html) para controlar PC
+- **WebSockets (Socket.IO)** para comunicación en tiempo real
+- **WebRTC peer-to-peer** para conexión directa entre navegadores
+- **RTCDataChannels** para control remoto desde dispositivos móviles
+- **Chat persistente** con historial almacenado en servidor (JSON)
+- **Sistema de preguntas interactivas** basado en eventos WebRTC/Socket.IO
+- **Arquitectura multiusuario** en salas concurrentes (rooms)
+- **Control remoto:** interfaz móvil (remote.html) para controlar PC
 
 **SE ELIMINA:**
 
-- ❌ Capítulos (simplificación de UI)
-- ❌ Mapa de segmentos (simplificación)
+- ~~Capítulos (simplificación de UI)~~
+- ~~Mapa de segmentos (simplificación)~~
 
 **Impacto arquitectónico:**
 
@@ -467,17 +467,17 @@ Esto garantiza que en cada par de usuarios, solo hay una oferta legítima (no co
 
 **Socket.IO (WebSocket):**
 
-- ✅ Chat global (broadcast a toda la sala)
-- ✅ User presence (contar usuarios)
-- ✅ Sincronización de eventos
-- ✅ Fallback en redes restrictivas
+- [X] Chat global (broadcast a toda la sala)
+- [X] User presence (contar usuarios)
+- [X] Sincronización de eventos
+- [X] Fallback en redes restrictivas
 
 **RTCDataChannel (WebRTC):**
 
-- ✅ Preguntas interactivas (baja latencia)
-- ✅ Respuestas de quiz (P2P directo)
-- ✅ Control remoto desde móvil (no pasar por servidor)
-- ✅ Escalabilidad (10+ usuarios en sala, solo E2E necesario)
+- [X] Preguntas interactivas (baja latencia)
+- [X] Respuestas de quiz (P2P directo)
+- [X] Control remoto desde móvil (no pasar por servidor)
+- [X] Escalabilidad (10+ usuarios en sala, solo E2E necesario)
 
 ---
 
@@ -806,7 +806,6 @@ project/
 │   │   └── partials/
 │   │       ├── header.html
 │   │       ├── footer.html
-│   │       └── webrtc-panel.html
 │   ├── media/
 │   │   ├── chaptersEng.vtt
 │   │   ├── subtitlesEng.vtt
@@ -818,7 +817,6 @@ project/
 │       │   ├── hls/         # Segmentos HLS (ts)
 │       │   ├── mp4/         # Mux MP4
 │       │   └── webm/        # Mux WebM
-│       └── css/
 └── data/
     └── chat-history.json    # Persistencia chat (JSON)
 ```
