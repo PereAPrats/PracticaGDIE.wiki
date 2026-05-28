@@ -24,7 +24,7 @@ El desarrollo se ha dividido en tres fases principales que puedes consultar en e
 * Sincronización de metadatos (VTT/JSON) con el mapa SVG.
 * Gestión de estados de carga y errores del sistema.
 
-### [Práctica 2: Blockchain]() 🔒
+### [Práctica 2: Blockchain](https://gdie2607.ltim.uib.es/blockchain/)
 * *Próximamente:* La fuente del video y los metadatos no es el servidor sino que es una blockchain.
 
 ### [Práctica 3: Tiempo Real](Práctica-3)
