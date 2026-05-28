@@ -1,12 +1,9 @@
-# Práctica 2
-
----
-
 # Media Platform - Sistema Descentralizado de Gestión y Distribución de Contenido Multimedia
 
 - **Autores**: Blanca Atienzar, Pere A. Prats y Carlos Segura 
 - **Asignatura**: Gestió i Distribució de la Informació Empresarial (21753)  
 - **Fecha**: 2026-05-28
+- **URL**: https://gdie2607.ltim.uib.es/blockchain/
 
 ## 1. Descripción del Sistema
 
